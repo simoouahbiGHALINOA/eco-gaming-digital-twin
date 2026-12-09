@@ -1,48 +1,37 @@
 # eco-gaming-digital-twin
 
-A deterministic digital-twin runtime with state updates, telemetry snapshots, and invariant checks.
+A bounded game-server and session digital twin built with Node.js 22. It tracks configured regions, live sessions, online players, and capacity while rejecting updates that exceed the server's declared limits.
 
-## Domain
-
-This repository implements a concrete game operations design around sessions and game-event records.
-
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
+## Run and validate
 
 ```powershell
 npm ci
 npm start
 ```
 
+```powershell
+npm run lint
+npm test
+npm run build
+```
+
+The service binds to `127.0.0.1:4173` by default. Use `PORT` and `ECO_DATA_DIR` to configure the listener and JSON state location.
+
+## API
+
 - `GET /health`
-- `GET /sessions`
-- `POST /sessions`
+- `GET /snapshot` — aggregate server, online-player, and configured-capacity totals
+- `GET /servers` and `GET /servers/{id}` — current bounded twin state
+- `POST /servers` with `id`, `region`, `maxPlayers`, and `maxSessions`
+- `POST /servers/{id}/sessions` with `id`, `players`, and optional `status` (`waiting` or `active`)
+- `PATCH /servers/{id}/sessions/{sessionId}` with `players` and/or a valid next `status`
 
 Example:
 
 ```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/sessions
+curl.exe -H "Content-Type: application/json" -d "{\"id\":\"eu-west-1\",\"region\":\"eu-west\",\"maxPlayers\":100,\"maxSessions\":20}" http://127.0.0.1:4173/servers
+curl.exe -H "Content-Type: application/json" -d "{\"id\":\"match-42\",\"players\":8}" http://127.0.0.1:4173/servers/eu-west-1/sessions
+curl.exe http://127.0.0.1:4173/snapshot
 ```
 
-## Tests
-
-```powershell
-npm ci
-npm test
-npm run check
-```
-
-## Scope
-
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+Sessions progress from `waiting` to `active` to `completed`; completed sessions are immutable and release their capacity. See [architecture](docs/architecture.md) for invariants and persistence details.
