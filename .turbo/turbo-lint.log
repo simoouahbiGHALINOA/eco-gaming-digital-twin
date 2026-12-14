@@ -1,0 +1,1 @@
+$ node --check src/server.mjs && node --check test/server.test.mjs
