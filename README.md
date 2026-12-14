@@ -95,3 +95,15 @@ for related projects and shared tooling.
 [Repository](https://github.com/simoouahbiGHALINOA/eco-gaming-digital-twin) | [README](https://github.com/simoouahbiGHALINOA/eco-gaming-digital-twin#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-gaming-digital-twin/blob/main/LICENSE.md)
 
 </div>
+
+<!-- ECO-SYS PROFILE START -->
+## 🌿 Gaming Digital Twin
+
+**About 🧭:** Bounded game-server and session digital twin with capacity snapshots 🪞 and player/session limits in a Node.js API. | ECO-SYS
+
+🧬 **Website:** [https://simoouahbighalinoa.github.io/eco-gaming-digital-twin/](https://simoouahbighalinoa.github.io/eco-gaming-digital-twin/)
+
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🍄
+
+🦒 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+<!-- ECO-SYS PROFILE END -->
