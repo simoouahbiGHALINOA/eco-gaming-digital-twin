@@ -24,16 +24,16 @@
   "dependencies": {
     "@eco/browser-preferences": "https://codeload.github.com/simoouahbiGHALINOA/eco-browser-preferences/tar.gz/c0700fd06a691a19b41e9d3a736fe3289a29f1e1",
     "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^8.18.0",
+    "@react-three/fiber": "^9.8.2",
     "lucide-react": "^1.89.0",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "three": "0.187.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
-    "@types/react": "18.3.1",
-    "@types/react-dom": "18.3.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "0.187.0",
     "@vitejs/plugin-react": "^4.3.4",
     "sass": "^1.108.2",
